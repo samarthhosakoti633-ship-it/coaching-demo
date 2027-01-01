@@ -1,46 +1,531 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Bright Future Academy</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; text-align: center; }
-    .hero { background: #1a3c8f; color: white; padding: 60px 20px; }
-    .hero h1 { font-size: 42px; margin: 0 0 10px; }
-    .btn { display: inline-block; background: #25D366; color: white;
-           padding: 14px 28px; border-radius: 30px; text-decoration: none;
-           font-weight: bold; margin-top: 20px; }
-    .courses { display: flex; justify-content: center; gap: 20px;
-               flex-wrap: wrap; padding: 40px 20px; }
-    .card { border: 1px solid #ddd; border-radius: 12px; padding: 24px;
-            width: 220px; }
-    .card h3 { color: #1a3c8f; }
-  </style>
-</head>
-<body>
-  <div class="hero">
-    <h1>Bright Future Academy</h1>
-    <p>NEET, JEE & Board coaching for Class 8–12</p>
-    <p>Small batches. Personal attention. Proven results.</p>
-    <a class="btn" href="https://wa.me/919999999999">Chat on WhatsApp</a>
-  </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Bright Future Academy, Yelahanka, Bengaluru — NEET, JEE and Board coaching with small batches, experienced faculty and results every year. Admissions open 2026–27." />
+    <link rel="icon" href="data:," />
+    <title>Bright Future Academy — NEET, JEE &amp; Board Coaching in Yelahanka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue: #0b3c8c;
+        --blue-dark: #072a66;
+        --blue-soft: #e8effa;
+        --blue-line: #d3e0f4;
+        --ink: #12233f;
+        --muted: #4a5a75;
+        --green: #25d366;
+        --green-dark: #1cb457;
+        --white: #ffffff;
+        --shadow: 0 8px 24px rgba(11, 60, 140, 0.10);
+        --shadow-lift: 0 16px 32px rgba(11, 60, 140, 0.16);
+        --radius: 12px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, p { margin: 0; }
+      a { text-decoration: none; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  <h2>Our Courses</h2>
-  <div class="courses">
-    <div class="card"><h3>NEET</h3><p>Biology-focused batches with weekly tests</p></div>
-    <div class="card"><h3>JEE</h3><p>Maths & Physics problem-solving daily</p></div>
-    <div class="card"><h3>Boards</h3><p>Class 10 & 12 complete syllabus + revision</p></div>
-  </div>
-</body>
-  <h2>Our Results</h2>
-  <div class="courses">
-    <div class="card"><h3>98%</h3><p>Board pass rate 2025</p></div>
-    <div class="card"><h3>42</h3><p>NEET selections</p></div>
-    <div class="card"><h3>15 yrs</h3><p>Teaching experience</p></div>
-  </div>
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 12px 24px; border-radius: var(--radius);
+        font-size: 16px; font-weight: 600; line-height: 1.3; text-align: center;
+        transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+        cursor: pointer;
+      }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+      .btn:active { transform: scale(0.97); }
+      .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+      .btn-wa { background: var(--green); color: #06351a; box-shadow: 0 8px 16px rgba(37, 211, 102, 0.35); }
+      .btn-wa:hover { background: var(--green-dark); color: #ffffff; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(37, 211, 102, 0.4); }
+      .btn-blue { background: var(--blue); color: var(--white); box-shadow: 0 8px 16px rgba(11, 60, 140, 0.3); }
+      .btn-blue:hover { background: var(--blue-dark); transform: translateY(-2px); }
+      .btn-outline { background: var(--white); color: var(--blue); border: 2px solid var(--blue); }
+      .btn-outline:hover { background: var(--blue-soft); transform: translateY(-2px); }
 
-  <div class="hero">
-    <h2>Admissions Open 2026–27</h2>
-    <p>Book a free demo class today</p>
-    <a class="btn" href="https://wa.me/919999999999?text=Hi, I want to book a free demo class">Book Free Demo on WhatsApp</a>
-  </div>
+      /* ---------- Sticky top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--blue-line);
+      }
+      .topbar-inner {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding-top: 16px; padding-bottom: 16px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .brand-mark {
+        width: 48px; height: 48px; flex: none; border-radius: var(--radius);
+        background: var(--blue); color: var(--white);
+        display: grid; place-items: center;
+        font-size: 20px; font-weight: 800; letter-spacing: 0.5px;
+      }
+      .brand-name { font-size: 18px; font-weight: 700; color: var(--blue); line-height: 1.25; }
+      .brand-place { font-size: 14px; color: var(--muted); line-height: 1.3; }
+      .topbar .btn { min-height: 44px; padding: 8px 16px; font-size: 15px; flex: none; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 48px 0 64px; background: linear-gradient(180deg, var(--blue-soft) 0%, var(--white) 100%); }
+      .hero-grid { display: grid; gap: 40px; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--white); color: var(--blue);
+        border: 1px solid var(--blue-line); border-radius: 999px;
+        padding: 8px 16px; font-size: 14px; font-weight: 600;
+        box-shadow: var(--shadow);
+      }
+      .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; }
+      .hero h1 {
+        font-size: 32px; line-height: 1.2; font-weight: 800; color: var(--blue-dark);
+        margin-top: 24px; letter-spacing: -0.5px;
+      }
+      .hero h1 .accent { color: var(--blue); }
+      .trust-line { margin-top: 16px; font-size: 18px; color: var(--muted); }
+      .trust-line strong { color: var(--ink); font-weight: 600; }
+      .hero-ctas { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+      .hero-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+      .hero-card {
+        background: var(--blue); color: var(--white); border-radius: 16px;
+        padding: 32px 24px; box-shadow: var(--shadow-lift);
+      }
+      .hero-card h2 { font-size: 20px; font-weight: 700; line-height: 1.35; }
+      .hero-card .sub { font-size: 14px; opacity: 0.85; margin-top: 8px; }
+      .check-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
+      .check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+      .check-list svg { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+      .hero-card .btn { width: 100%; margin-top: 32px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 64px 0; }
+      .section-head { max-width: 640px; }
+      .section-label {
+        font-size: 14px; font-weight: 700; letter-spacing: 1.5px;
+        text-transform: uppercase; color: var(--blue);
+      }
+      .section-head h2 { font-size: 24px; font-weight: 700; color: var(--blue-dark); margin-top: 8px; line-height: 1.3; }
+      .section-head p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+
+      /* ---------- Courses ---------- */
+      .course-grid { display: grid; gap: 24px; margin-top: 40px; }
+      .course-card {
+        border: 1px solid var(--blue-line); border-radius: var(--radius);
+        padding: 32px 24px; background: var(--white);
+        box-shadow: var(--shadow);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+        display: flex; flex-direction: column;
+      }
+      .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+      .course-tag {
+        align-self: flex-start; background: var(--blue-soft); color: var(--blue);
+        font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+      }
+      .course-card h3 { font-size: 24px; font-weight: 700; color: var(--blue-dark); margin-top: 16px; line-height: 1.3; }
+      .course-class { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+      .course-card > p { font-size: 16px; color: var(--muted); margin-top: 16px; }
+      .course-meta { list-style: none; margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--blue-line); display: grid; gap: 8px; font-size: 15px; }
+      .course-meta li { display: flex; gap: 8px; align-items: flex-start; }
+      .course-meta svg { width: 20px; height: 20px; flex: none; color: var(--blue); margin-top: 2px; }
+      .course-card .btn { margin-top: 24px; width: 100%; }
+
+      /* ---------- Results ---------- */
+      .results { background: var(--blue); color: var(--white); }
+      .results .section-label { color: #bcd2f5; }
+      .results h2 { color: var(--white); }
+      .results .section-head p { color: #d6e4f9; }
+      .stat-grid { display: grid; gap: 24px; margin-top: 40px; }
+      .stat {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: var(--radius); padding: 32px 24px; text-align: center;
+      }
+      .stat .num { font-size: 48px; font-weight: 800; line-height: 1.1; }
+      .stat .what { font-size: 16px; margin-top: 8px; color: #d6e4f9; }
+
+      /* ---------- Why choose us ---------- */
+      .why-grid { display: grid; gap: 24px; margin-top: 40px; }
+      .why-card {
+        border: 1px solid var(--blue-line); border-radius: var(--radius);
+        padding: 24px; background: var(--white); box-shadow: var(--shadow);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+      .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+      .why-icon {
+        width: 56px; height: 56px; border-radius: var(--radius);
+        background: var(--blue-soft); color: var(--blue);
+        display: grid; place-items: center;
+      }
+      .why-icon svg { width: 28px; height: 28px; }
+      .why-card h3 { font-size: 18px; font-weight: 700; color: var(--blue-dark); margin-top: 16px; }
+      .why-card p { font-size: 16px; color: var(--muted); margin-top: 8px; }
+
+      /* ---------- Admissions banner ---------- */
+      .banner { padding-top: 0; }
+      .banner-card {
+        background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+        color: var(--white); border-radius: 16px; padding: 40px 24px;
+        text-align: center; box-shadow: var(--shadow-lift);
+      }
+      .banner-card h2 { font-size: 24px; font-weight: 800; line-height: 1.3; }
+      .banner-card p { margin: 16px auto 0; max-width: 560px; font-size: 16px; color: #d6e4f9; }
+      .banner-card .btn { margin-top: 32px; width: 100%; max-width: 400px; }
+      .banner-card .small { margin-top: 16px; font-size: 14px; color: #bcd2f5; }
+
+      /* ---------- Contact ---------- */
+      .contact { padding-top: 0; }
+      .contact-grid { display: grid; gap: 24px; margin-top: 40px; }
+      .contact-card {
+        border: 1px solid var(--blue-line); border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow); background: var(--white);
+      }
+      .contact-card .why-icon { margin-bottom: 16px; }
+      .contact-card h3 { font-size: 16px; font-weight: 700; color: var(--blue-dark); }
+      .contact-card p, .contact-card a.line { font-size: 16px; color: var(--muted); margin-top: 4px; display: block; }
+      .contact-card a.line { color: var(--blue); font-weight: 600; padding: 4px 0; }
+      .contact-card a.line:hover { text-decoration: underline; }
+
+      footer {
+        border-top: 1px solid var(--blue-line);
+        padding: 32px 0 40px; text-align: center;
+        font-size: 14px; color: var(--muted);
+      }
+      footer .fname { font-weight: 700; color: var(--blue); font-size: 16px; }
+
+      /* ---------- Sticky bottom bar (mobile) ---------- */
+      .bottom-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        padding: 12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: rgba(255, 255, 255, 0.97);
+        border-top: 1px solid var(--blue-line);
+        box-shadow: 0 -8px 24px rgba(11, 60, 140, 0.12);
+      }
+      .bottom-bar .btn { min-height: 52px; font-size: 16px; padding: 12px 8px; }
+      body { padding-bottom: 88px; }
+
+      /* ---------- Fade-in ---------- */
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      .hero .reveal, .hero-grid > div { animation: fadeUp 600ms ease both; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .hero .reveal, .hero-grid > div { animation: none; }
+        .btn, .course-card, .why-card { transition: none; }
+      }
+
+      /* ---------- Desktop ---------- */
+      @media (min-width: 720px) {
+        .hero { padding: 64px 0 80px; }
+        .hero-grid { grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 48px; }
+        .hero h1 { font-size: 48px; }
+        .hero-ctas { flex-direction: row; flex-wrap: wrap; }
+        .section-head h2 { font-size: 32px; }
+        .course-grid { grid-template-columns: repeat(3, 1fr); }
+        .stat-grid { grid-template-columns: repeat(3, 1fr); }
+        .why-grid { grid-template-columns: repeat(2, 1fr); }
+        .contact-grid { grid-template-columns: repeat(3, 1fr); }
+        .banner-card { padding: 56px 48px; }
+        .banner-card h2 { font-size: 32px; }
+        .bottom-bar { display: none; }
+        body { padding-bottom: 0; }
+      }
+      @media (min-width: 1024px) {
+        .why-grid { grid-template-columns: repeat(4, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- 1. Sticky top bar -->
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">BF</div>
+          <div>
+            <div class="brand-name">Bright Future Academy</div>
+            <div class="brand-place">Yelahanka, Bengaluru</div>
+          </div>
+        </div>
+        <a class="btn btn-blue" href="tel:+919999999999" aria-label="Call Bright Future Academy now">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="pill"><span class="dot" aria-hidden="true"></span> Admissions Open 2026–27</span>
+            <h1>NEET, JEE &amp; Board Coaching in <span class="accent">Yelahanka</span></h1>
+            <p class="trust-line"><strong>Small batches. Experienced faculty. Results every year.</strong><br />
+            Personal attention for every student — and honest updates for every parent.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20admission%20details%20for%20my%20child." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Chat on WhatsApp
+              </a>
+              <a class="btn btn-outline" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20book%20a%20free%20demo%20class%20for%20my%20child." target="_blank" rel="noopener">
+                Book Free Demo Class
+              </a>
+            </div>
+            <p class="hero-note">No obligation — attend a real class first, then decide.</p>
+          </div>
+
+          <aside class="hero-card reveal" aria-label="Why parents enquire with us">
+            <h2>Start with a free demo class</h2>
+            <p class="sub">See the teaching before you pay a rupee.</p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#bcd2f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                <span>Small batches, so every doubt gets answered</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#bcd2f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                <span>Weekly tests with marks sent to parents on WhatsApp</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#bcd2f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                <span>Honest, affordable fees — no hidden charges</span>
+              </li>
+            </ul>
+            <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20book%20a%20free%20demo%20class%20for%20my%20child." target="_blank" rel="noopener">Book My Free Demo</a>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 3. Courses -->
+      <section id="courses">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">Courses</div>
+            <h2>Coaching for every stage</h2>
+            <p>From foundation classes to NEET and JEE rank batches — one centre, complete preparation.</p>
+          </div>
+          <div class="course-grid">
+            <article class="course-card reveal">
+              <span class="course-tag">Medical</span>
+              <h3>NEET</h3>
+              <div class="course-class">Class 11–12 + Repeaters</div>
+              <p>Complete Biology, Physics and Chemistry preparation with NCERT-first teaching, daily practice questions and full syllabus mock tests.</p>
+              <ul class="course-meta">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Morning &amp; evening batches, Mon–Sat</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Study material &amp; test series included</span></li>
+              </ul>
+              <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20NEET%20coaching%20details%20for%20my%20child." target="_blank" rel="noopener">Enquire for NEET</a>
+            </article>
+
+            <article class="course-card reveal">
+              <span class="course-tag">Engineering</span>
+              <h3>JEE</h3>
+              <div class="course-class">Class 11–12 + Repeaters</div>
+              <p>Physics, Chemistry and Maths taught concept-first, with problem-solving practice every day and Main + Advanced pattern tests.</p>
+              <ul class="course-meta">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Morning &amp; evening batches, Mon–Sat</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Study material &amp; test series included</span></li>
+              </ul>
+              <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20JEE%20coaching%20details%20for%20my%20child." target="_blank" rel="noopener">Enquire for JEE</a>
+            </article>
+
+            <article class="course-card reveal">
+              <span class="course-tag">Foundation</span>
+              <h3>Boards &amp; Foundation</h3>
+              <div class="course-class">Class 6–10</div>
+              <p>Strong Maths and Science fundamentals for State Board, CBSE and ICSE, with Olympiad and NTSE foundation built in.</p>
+              <ul class="course-meta">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>After-school batches, Mon–Sat</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Homework support &amp; chapter tests</span></li>
+              </ul>
+              <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20Class%206%E2%80%9310%20coaching%20details%20for%20my%20child." target="_blank" rel="noopener">Enquire for Class 6–10</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Results -->
+      <section class="results" id="results">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">Results</div>
+            <h2>Results parents can verify</h2>
+            <p>Year after year, our students clear boards with distinction and earn seats in top medical and engineering colleges.</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat reveal">
+              <div class="num"><span data-count="98">98</span>%</div>
+              <div class="what">Board pass rate</div>
+            </div>
+            <div class="stat reveal">
+              <div class="num"><span data-count="42">42</span></div>
+              <div class="what">NEET selections</div>
+            </div>
+            <div class="stat reveal">
+              <div class="num"><span data-count="15">15</span> yrs</div>
+              <div class="what">Teaching experience</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Why parents choose us -->
+      <section id="why">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">Why Us</div>
+            <h2>Why parents choose us</h2>
+            <p>Big institutes have big batches. We keep ours small — and keep you informed.</p>
+          </div>
+          <div class="why-grid">
+            <div class="why-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Small batches</h3>
+              <p>Limited students per batch, so the teacher knows every child by name — and by weak topic.</p>
+            </div>
+            <div class="why-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <h3>Personal attention</h3>
+              <p>Extra doubt sessions and one-to-one guidance for students who fall behind in any chapter.</p>
+            </div>
+            <div class="why-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
+              </div>
+              <h3>Regular tests, WhatsApp reports</h3>
+              <p>Weekly chapter tests, and marks with teacher remarks sent straight to your WhatsApp.</p>
+            </div>
+            <div class="why-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+              </div>
+              <h3>Honest fees</h3>
+              <p>One clear fee, instalments available, no hidden charges for material or test series.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Admissions banner -->
+      <section class="banner">
+        <div class="wrap">
+          <div class="banner-card reveal">
+            <h2>Admissions Open 2026–27</h2>
+            <p>Seats in each batch are limited to keep classes small. Message us today to reserve your child's seat and book a free demo class.</p>
+            <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20admission%20details%20for%20my%20child." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <p class="small">We usually reply within a few hours, Mon–Sat.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Visit us -->
+      <section class="contact" id="visit">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-label">Visit Us</div>
+            <h2>Come, meet the teachers</h2>
+            <p>Walk in any day to see a class in progress and talk to us about your child's goals.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3>Address</h3>
+              <p>Bright Future Academy,<br />Yelahanka, Bengaluru</p>
+              <a class="line" href="https://www.google.com/maps/search/?api=1&amp;query=Yelahanka%2C+Bengaluru" target="_blank" rel="noopener">Get directions on Google Maps →</a>
+            </div>
+            <div class="contact-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <h3>Call or WhatsApp</h3>
+              <a class="line" href="tel:+919999999999">+91 99999 99999</a>
+              <a class="line" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20admission%20details%20for%20my%20child." target="_blank" rel="noopener">Message us on WhatsApp →</a>
+            </div>
+            <div class="contact-card reveal">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <h3>Timings</h3>
+              <p>Monday – Saturday<br />7:00 AM – 9:00 PM</p>
+              <p>Sunday: test series &amp; doubt sessions</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="fname">Bright Future Academy</div>
+        <p>NEET · JEE · Boards — Yelahanka, Bengaluru</p>
+      </div>
+    </footer>
+
+    <!-- Sticky bottom bar (mobile only) -->
+    <nav class="bottom-bar" aria-label="Quick contact">
+      <a class="btn btn-blue" href="tel:+919999999999">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20admission%20details%20for%20my%20child." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </nav>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Count-up for result stats
+        var counters = document.querySelectorAll("[data-count]");
+        function setFinal(el) { el.textContent = el.getAttribute("data-count"); }
+        if (reduced || !("IntersectionObserver" in window)) {
+          counters.forEach(setFinal);
+          return;
+        }
+        var cio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            cio.unobserve(el);
+            var target = parseInt(el.getAttribute("data-count"), 10);
+            var start = null, duration = 1200;
+            function step(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / duration, 1);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }, { threshold: 0.4 });
+        counters.forEach(function (el) { cio.observe(el); });
+      })();
+    </script>
+  </body>
 </html>
